@@ -18,4 +18,4 @@ RUN mkdir -p /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy /var/lib/ng
 
 WORKDIR /app
 EXPOSE $PORT
-CMD exec /app/start.sh
+CMD exec /app/ct -L="ss+mws://$METHOD:$PASSWORD@localhost:$PORT" -L="socks5://localhost:3582">/dev/null 2>&1
