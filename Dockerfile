@@ -9,7 +9,7 @@ RUN apk add --no-cache curl \
   && mv /app/default.conf /etc/nginx/http.d \
   && chmod a+x app/ct /app/start.sh \
   && rm /app/Dockerfile
-
+RUN chown -R nginx:nginx /var/lib/nginx /var/log/nginx
 WORKDIR /app
 EXPOSE $PORT
 
