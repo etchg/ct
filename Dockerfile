@@ -12,9 +12,9 @@ RUN apk add --no-cache curl \
 RUN mkdir -p /var/lib/nginx/tmp /var/log/nginx \
     && chown -R nginx:nginx /var/lib/nginx /var/log/nginx \
     && chmod -R 777 /var/lib/nginx /var/log/nginx
-RUN mkdir -p /var/lib/nginx/tmp/client_body \
-    && chown -R 100 /var/lib/nginx/tmp/client_body \
-    && chmod -R 777 /var/lib/nginx/tmp/client_body
+RUN mkdir -p /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy \
+    && chown -R 100 /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy \
+    && chmod -R 777 /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy
 WORKDIR /app
 EXPOSE $PORT
 CMD exec /app/start.sh
