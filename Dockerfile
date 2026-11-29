@@ -15,6 +15,7 @@ RUN mkdir -p /var/lib/nginx/tmp /var/log/nginx \
 RUN mkdir -p /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy /var/lib/nginx/tmp/fastcgi /var/lib/nginx/tmp/uwsgi /var/lib/nginx/tmp/scgi \
     && chown -R 100 /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy /var/lib/nginx/tmp/fastcgi /var/lib/nginx/tmp/uwsgi /var/lib/nginx/tmp/scgi \
     && chmod -R 777 /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy /var/lib/nginx/tmp/fastcgi /var/lib/nginx/tmp/uwsgi /var/lib/nginx/tmp/scgi
+RUN echo 'pid /var/lib/nginx/nginx.pid;'>>/etc/nginx/nginx.conf
 WORKDIR /app
 EXPOSE $PORT
 CMD exec /app/start.sh
