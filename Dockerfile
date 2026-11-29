@@ -1,8 +1,5 @@
 FROM alpine:latest
 
-cap_add:
-  - CHOWN
-
 ENV METHOD=aes-128-gcm PASSWORD=Abc123456
 ENV PORT=80
 
@@ -12,9 +9,9 @@ RUN apk add --no-cache curl \
   && mv /app/default.conf /etc/nginx/http.d \
   && chmod a+x app/ct /app/start.sh \
   && rm /app/Dockerfile
-RUN mkdir -p /var/lib/nginx/tmp /var/log/nginx \
-    && chown -R nginx:nginx /var/lib/nginx /var/log/nginx \
-    && chmod -R 777 /var/lib/nginx /var/log/nginx
+RUN mkdir -p /var/lib/nginx/tmp /var/log/nginx /var/tmp/nginx/client_body \
+    && chown -R nginx:nginx /var/lib/nginx /var/log/nginx /var/tmp/nginx/client_body \
+    && chmod -R 777 /var/lib/nginx /var/log/nginx /var/tmp/nginx/client_body
 WORKDIR /app
 EXPOSE $PORT
 
