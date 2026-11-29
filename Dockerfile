@@ -1,7 +1,7 @@
 FROM alpine:latest
 
 ENV METHOD=aes-128-gcm PASSWORD=Abc123456
-ENV PORT=80
+ENV PORT=3580
 
 ADD * /app/
 RUN apk add --no-cache curl \
