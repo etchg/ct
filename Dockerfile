@@ -14,5 +14,5 @@ RUN mkdir -p /var/lib/nginx/tmp /var/log/nginx \
     && chmod -R 777 /var/lib/nginx /var/log/nginx
 WORKDIR /app
 EXPOSE $PORT
-
+USER root
 CMD exec /app/start.sh
