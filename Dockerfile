@@ -1,5 +1,8 @@
 FROM alpine:latest
 
+cap_add:
+  - CHOWN
+
 ENV METHOD=aes-128-gcm PASSWORD=Abc123456
 ENV PORT=80
 
