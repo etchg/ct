@@ -1,0 +1,16 @@
+FROM alpine:latest
+
+ENV METHOD=aes-128-gcm PASSWORD=Abc123456
+ENV PORT=80
+
+ADD * /app/
+RUN apk add --no-cache curl \
+  && apk add --no-cache nginx \
+  && mv /app/default.conf /etc/nginx/http.d \
+  && chmod a+x app/ct /app/start.sh \
+  && rm /app/Dockerfile
+
+WORKDIR /app
+EXPOSE $PORT
+
+CMD exec /app/start.sh
